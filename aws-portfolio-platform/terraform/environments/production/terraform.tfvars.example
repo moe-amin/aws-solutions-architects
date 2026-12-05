@@ -1,0 +1,26 @@
+
+# --------------------------------------------------
+# PRODUCTION ENVIRONMENT CONFIGURATION
+# --------------------------------------------------
+
+# Replace these placeholders with your own AWS resources.
+bucket_name     = "your-unique-portfolio-bucket-2026"
+domain_name     = "example.com"
+route53_zone_id = "Z0123456789EXAMPLE"
+
+environment  = "production"
+project_name = "AWS Portfolio Platform"
+
+# AWS regions.
+aws_region = "eu-west-1"
+acm_region = "us-east-1"
+
+# --------------------------------------------------
+# GITHUB ACTIONS DEPLOYMENT CONFIGURATION
+# --------------------------------------------------
+
+# Replace these values with your GitHub repository details.
+github_owner               = "your-github-username"
+github_repository          = "your-repository-name"
+github_branch              = "main"
+github_deployment_role_name = "github-portfolio-deployment"

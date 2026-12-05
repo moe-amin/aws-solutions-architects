@@ -1,0 +1,59 @@
+﻿# Deploy the static portfolio website to private S3 and CloudFront.
+name: Deploy Portfolio Website
+
+# Trigger deployment when website files or this workflow change on main.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "aws-portfolio-platform/website/**"
+      - ".github/workflows/deploy-portfolio.yml"
+
+  # Allow authorized manual deployments from GitHub Actions.
+  workflow_dispatch:
+
+# Grant only the permissions required for checkout and OIDC authentication.
+permissions:
+  contents: read
+  id-token: write
+
+# Prevent overlapping production deployments.
+concurrency:
+  group: portfolio-production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Website
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository contents into the GitHub runner.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Authenticate to AWS using temporary credentials through GitHub OIDC.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Publish website files to the private S3 bucket.
+      - name: Deploy website to S3
+        env:
+          S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
+        run: |
+          aws s3 sync aws-portfolio-platform/website/ \
+            "s3://${S3_BUCKET_NAME}/" \
+            --delete \
+            --exclude "README.md"
+      # Refresh CloudFront so visitors receive the latest website content.
+      - name: Invalidate CloudFront cache
+        env:
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/*"
