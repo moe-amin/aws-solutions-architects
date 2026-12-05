@@ -1,0 +1,39 @@
+/* Loaded only when JavaScript is disabled: show the mobile menu links inline. */
+@media (max-width: 55.99em) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .header {
+    position: static;
+  }
+
+  .header__inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 1rem;
+  }
+
+  .nav {
+    position: static;
+    width: 100%;
+    visibility: visible;
+    opacity: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .nav__link {
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    color: var(--text-2);
+  }
+}
