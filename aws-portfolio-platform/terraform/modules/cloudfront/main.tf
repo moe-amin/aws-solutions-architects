@@ -158,12 +158,27 @@ ordered_cache_behavior {
 
 # Serve a custom page for genuine 404 errors while preserving
 # the HTTP 404 status for browsers and search engines.
-custom_error_response {
-  error_code            = 404
-  response_code         = 404
-  response_page_path    = "/404.html"
-  error_caching_min_ttl = 60
-}
+# 2.2 Custom Error Responses
+  # -------------------------------------------------------
+
+  # Handle missing objects when S3 returns AccessDenied (403).
+  # This can happen with private S3 origins when the caller
+  # does not have permission to list the bucket.
+  # Return our custom 404 page with the correct HTTP status.
+  custom_error_response {
+    error_code            = 403
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
+  }
+
+  # Handle genuine HTTP 404 responses from the origin.
+  custom_error_response {
+    error_code            = 404
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
+  }
   # -------------------------------------------------------
   # 2.3 Viewer Certificate
   # -------------------------------------------------------
