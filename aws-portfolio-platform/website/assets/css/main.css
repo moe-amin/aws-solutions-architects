@@ -279,6 +279,18 @@ button {
   letter-spacing: 0.02em;
 }
 
+/* Keep the full name and the menu button side by side on small phones. */
+@media (max-width: 23.99em) {
+  .header__inner {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+    font-size: 0.9375rem;
+  }
+}
+
 .nav__list {
   display: flex;
   flex-direction: column;
@@ -1198,6 +1210,54 @@ button {
 
 .work .chips {
   margin-top: 0.4rem;
+}
+
+.work__figure {
+  margin: 0.5rem 0 0;
+}
+
+.work__shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-2);
+  border-radius: 0.75rem;
+  background: #0a0d14;
+}
+
+.work__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s var(--ease);
+}
+
+.work__zoom {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(10, 13, 20, 0.85);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.work__shot:hover img,
+.work__shot:focus-visible img {
+  transform: scale(1.03);
+}
+
+.work__shot:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work__shot img {
+    transition: none;
+  }
 }
 
 .timeline {

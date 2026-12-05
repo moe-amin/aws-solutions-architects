@@ -28,6 +28,9 @@ website/
     │   ├── favicon.svg            "MA" monogram favicon
     │   ├── apple-touch-icon.png   180×180 home-screen icon
     │   ├── og-image.png           1200×630 social sharing preview
+    │   ├── architecture.png       3072×2048 architecture diagram (opened from the project card)
+    │   ├── architecture-800.webp  Card preview, WebP (also architecture-1200.webp)
+    │   ├── architecture-800.jpg   Card preview, JPEG fallback
     │   └── certifications/        Issuer logos. cisco.svg, fortinet.svg, isc2.svg from Simple Icons
     │                              (viewBox trimmed to the mark); aws.svg supplied by the owner, wordmark
     │                              set to white (AWS's reversed version for dark backgrounds).

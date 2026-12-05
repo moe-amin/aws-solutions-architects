@@ -491,8 +491,17 @@
             <li class="card work__item" data-reveal>
               <p class="work__metric">AWS <span>this website</span></p>
               <h3 class="work__title">Secure static cloud platform</h3>
-              <p class="work__text">This portfolio runs from a private S3 bucket behind CloudFront with Origin Access Control, defined in Terraform.</p>
-              <ul class="chips"><li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">Terraform</li></ul>
+              <p class="work__text">This portfolio runs from a private S3 bucket behind CloudFront with Origin Access Control, defined in Terraform and deployed by GitHub Actions through OIDC.</p>
+              <figure class="work__figure">
+                <a class="work__shot" href="/assets/images/architecture.png" target="_blank" rel="noopener">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/images/architecture-800.webp 800w, /assets/images/architecture-1200.webp 1200w" sizes="(min-width: 76rem) 460px, (min-width: 64em) 40vw, 92vw">
+                    <img src="/assets/images/architecture-800.jpg" width="800" height="533" alt="Architecture diagram: visitors reach amintech.online through Route 53 and CloudFront, which reads a private S3 bucket through Origin Access Control. GitHub Actions deploys through OIDC, and Terraform provisions every component." loading="lazy" decoding="async">
+                  </picture>
+                  <span class="work__zoom">View full diagram<span class="visually-hidden"> (opens in a new tab)</span></span>
+                </a>
+              </figure>
+              <ul class="chips"><li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">Terraform</li><li class="chip">GitHub Actions</li></ul>
             </li>
           </ul>
         </div>
